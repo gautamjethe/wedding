@@ -42,7 +42,7 @@ export default function ScratchCard({ value, label, onReveal }) {
     const { width, height } = c.getBoundingClientRect()
     c.width = width * dpr
     c.height = height * dpr
-    const ctx = c.getContext('2d')
+    const ctx = c.getContext('2d', { willReadFrequently: true })
     ctx.scale(dpr, dpr)
     paintFoil(ctx, width, height)
   }, [])
@@ -55,16 +55,17 @@ export default function ScratchCard({ value, label, onReveal }) {
   const scratch = (p) => {
     const ctx = canvasRef.current.getContext('2d')
     ctx.globalCompositeOperation = 'destination-out'
+    ctx.strokeStyle = '#000' // must be opaque, or each pass only thins the foil
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
-    ctx.lineWidth = 26
+    ctx.lineWidth = 40
     ctx.beginPath()
     const from = last.current || p
     ctx.moveTo(from.x, from.y)
     ctx.lineTo(p.x, p.y)
     ctx.stroke()
     last.current = p
-    if (++moves.current % 6 === 0) check()
+    if (++moves.current % 2 === 0) check()
   }
 
   const check = () => {
@@ -73,7 +74,7 @@ export default function ScratchCard({ value, label, onReveal }) {
     let clear = 0
     const stride = 4 * 16
     for (let i = 3; i < data.length; i += stride) if (data[i] === 0) clear++
-    if (clear / (data.length / stride) > 0.45 && !done.current) {
+    if (clear / (data.length / stride) > 0.2 && !done.current) {
       done.current = true
       setRevealed(true)
       onReveal?.()
@@ -83,7 +84,7 @@ export default function ScratchCard({ value, label, onReveal }) {
   return (
     <div className={`scratch ${revealed ? 'revealed' : ''}`}>
       <div className="scratch-card">
-        <span className="scratch-value">{value}</span>
+        <span className={`scratch-value ${value.length > 5 ? 'long' : ''}`}>{value}</span>
         <canvas
           ref={canvasRef}
           onPointerDown={(e) => {

@@ -228,10 +228,8 @@ body.locked { overflow: hidden; }
 }
 .site.opened .hero-scene { animation: kenburns 14s ease-out forwards; }
 @keyframes kenburns { from { transform: scale(1.18); } to { transform: scale(1); } }
-.sun-pulse { animation: sun 6s ease-in-out infinite; transform-origin: 150px 150px; }
-@keyframes sun { 50% { opacity: .75; transform: scale(1.06); } }
-.ripple { animation: ripple 3.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes ripple { 50% { opacity: .15; transform: scaleX(.8); } }
+.lamp-glow { animation: lampGlow 3.5s ease-in-out infinite; }
+@keyframes lampGlow { 50% { opacity: .55; } }
 .couple { animation: walk 7s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
 @keyframes walk { 50% { transform: translateY(-1.5px); } }
 
@@ -394,6 +392,7 @@ section { position: relative; }
   overflow: hidden;
 }
 .scratch-value { font-size: 24px; color: #a37b3e; font-weight: 500; }
+.scratch-value.long { font-size: 18px; } /* month names must fit the card */
 .scratch canvas {
   position: absolute;
   inset: 0;
@@ -401,10 +400,10 @@ section { position: relative; }
   height: 100%;
   touch-action: none;
   cursor: grab;
-  transition: opacity .7s ease;
+  transition: opacity .25s ease;
 }
 .scratch.revealed canvas { opacity: 0; pointer-events: none; }
-.scratch.revealed .scratch-value { animation: pop .6s ease; }
+.scratch.revealed .scratch-value { animation: pop .35s ease; }
 @keyframes pop { 50% { transform: scale(1.18); } }
 .scratch-label { font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: #b49567; }
 
@@ -414,7 +413,7 @@ section { position: relative; }
   margin-top: 22px;
   opacity: 0;
   transform: translateY(10px);
-  transition: all 1s ease .3s;
+  transition: all .5s ease;
 }
 .save-date.show { opacity: 1; transform: none; }
 .burst { position: absolute; left: 50%; top: 58%; pointer-events: none; }

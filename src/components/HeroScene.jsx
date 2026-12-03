@@ -1,46 +1,88 @@
-// Illustrated backdrop: a palace at golden hour over still water, the couple
-// walking away from the viewer. Pure SVG so it scales crisply.
+// Illustrated backdrop: a decorated wedding hall with a floral stage, chandeliers
+// and an aisle lined with chairs. Pure SVG so it scales crisply.
 
-function Palace() {
+const FLOWERS = ['#fffaf0', '#f3c9b4', '#eeb95c', '#f8e0cf']
+
+/** A string of flowers following a list of [x, y] points. */
+function Flowers({ points, r = 3 }) {
+  return points.map(([x, y], i) => (
+    <g key={i}>
+      <circle cx={x} cy={y} r={r + (i % 3) * 0.5} fill={FLOWERS[i % FLOWERS.length]} stroke="#d3a560" strokeWidth="0.3" />
+      <circle cx={x} cy={y} r={r * 0.3} fill="#c99445" opacity="0.7" />
+    </g>
+  ))
+}
+
+function Chandelier({ x, y, s = 1, chain = 150 }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <circle r="26" fill="url(#lampGlow)" className="lamp-glow" />
+      <path d={`M0 ${-chain} V-10`} stroke="#c79a4c" strokeWidth="0.8" />
+      <path d="M0 -10 C-4 -2 -14 0 -16 -5 M0 -10 C4 -2 14 0 16 -5 M0 -10 C-2 0 -7 2 -8 -3 M0 -10 C2 0 7 2 8 -3 M0 -10 V6" fill="none" stroke="#b98a3c" strokeWidth="1.1" />
+      {[-16, -8, 0, 8, 16].map((cx) => (
+        <g key={cx}>
+          <ellipse cx={cx} cy="-8" rx="1.5" ry="2.8" fill="#fffbe6" />
+          <circle cx={cx} cy={4 - Math.abs(cx) / 5} r="1" fill="#f0cf85" />
+        </g>
+      ))}
+    </g>
+  )
+}
+
+function Chair({ x, y, s }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <path d="M-7 0 V16 M7 0 V16" stroke="#c19550" strokeWidth="1.4" />
+      <path d="M-7 2 V-16 Q0 -22 7 -16 V2Z" fill="#fff8ec" stroke="#cfa765" strokeWidth="0.8" />
+      <path d="M-7 -7 H7 V-4 H-7Z" fill="#e3b765" />
+      <path d="M0 -5.5 L-4 -9 V-2Z M0 -5.5 L4 -9 V-2Z" fill="#d09f49" />
+    </g>
+  )
+}
+
+function Hall() {
+  const stageArch = Array.from({ length: 25 }, (_, i) => {
+    const a = Math.PI * (i / 24)
+    return [150 - Math.cos(a) * 43, 224 - Math.sin(a) * 25]
+  })
+  const stagePosts = Array.from({ length: 10 }, (_, i) => 229 + i * 5.5)
   return (
     <g>
-      {/* outer minarets */}
-      {[40, 260].map((x) => (
+      {/* ceiling: flat panels receding to the back wall */}
+      <path d="M0 0 H300 L222 110 H78Z" fill="#f7e8cf" />
+      <path d="M0 0 L78 110 M75 0 L114 110 M225 0 L186 110 M300 0 L222 110 M27 38 H273 M53 75 H247 M78 110 H222" stroke="#e2c595" strokeWidth="0.8" fill="none" />
+
+      {/* side walls and back wall */}
+      <path d="M0 0 L78 110 V284 L0 400Z M300 0 L222 110 V284 L300 400Z" fill="#ecd5b0" />
+      <rect x="78" y="110" width="144" height="174" fill="url(#wall)" />
+      <path d="M78 116 H222" stroke="#e8cfa3" strokeWidth="0.8" />
+
+      {/* square wall pillars */}
+      {[84, 208].map((x) => (
         <g key={x}>
-          <rect x={x - 4} y="150" width="8" height="110" fill="url(#stone)" />
-          <rect x={x - 6} y="185" width="12" height="3" fill="#e9d2ad" />
-          <rect x={x - 6} y="220" width="12" height="3" fill="#e9d2ad" />
-          <path d={`M${x - 6} 152 Q${x} 132 ${x + 6} 152Z`} fill="url(#stone)" />
-          <path d={`M${x} 132 L${x} 124`} stroke="#d8b878" strokeWidth="1" />
+          <rect x={x} y="116" width="8" height="168" fill="#fbf1df" stroke="#dcbd89" strokeWidth="0.5" />
+          <rect x={x - 2} y="116" width="12" height="5" fill="#e5c58d" />
+          <rect x={x - 2} y="278" width="12" height="6" fill="#e5c58d" />
         </g>
       ))}
-      {/* inner minarets */}
-      {[88, 212].map((x) => (
-        <g key={x}>
-          <rect x={x - 3.5} y="170" width="7" height="90" fill="url(#stone)" />
-          <path d={`M${x - 5} 172 Q${x} 156 ${x + 5} 172Z`} fill="url(#stone)" />
-        </g>
+
+      {/* draped stage backdrop */}
+      <path d="M107 284 V224 A43 25 0 0 1 193 224 V284Z" fill="#fff6e8" />
+      {[115, 124, 133, 142, 151, 160, 169, 178, 187].map((x) => (
+        <path key={x} d={`M150 199 Q${x} 225 ${x} 284`} fill="none" stroke="#e6c99c" strokeWidth="0.8" />
       ))}
-      {/* main body */}
-      <rect x="95" y="200" width="110" height="60" fill="url(#stone)" />
-      <rect x="60" y="222" width="180" height="38" fill="url(#stone)" />
-      {/* arches on the facade */}
-      <path d="M135 260 L135 228 Q150 205 165 228 L165 260Z" fill="#e3c69a" opacity="0.7" />
-      {[75, 100, 190, 215].map((x) => (
-        <path key={x} d={`M${x} 258 L${x} 240 Q${x + 6} 230 ${x + 12} 240 L${x + 12} 258Z`} fill="#e6cda5" opacity="0.65" />
-      ))}
-      {/* side domes */}
-      {[112, 188].map((x) => (
-        <g key={x}>
-          <rect x={x - 12} y="188" width="24" height="12" fill="url(#stone)" />
-          <path d={`M${x - 13} 189 C${x - 14} 175 ${x - 4} 168 ${x} 162 C${x + 4} 168 ${x + 14} 175 ${x + 13} 189Z`} fill="url(#dome)" />
-        </g>
-      ))}
-      {/* main onion dome */}
-      <rect x="126" y="176" width="48" height="26" fill="url(#stone)" />
-      <path d="M122 178 C112 150 135 128 150 112 C165 128 188 150 178 178Z" fill="url(#dome)" />
-      <path d="M150 112 L150 98" stroke="#d6b26a" strokeWidth="1.4" />
-      <circle cx="150" cy="104" r="2" fill="#e6c27a" />
+      <path d="M107 224 Q114 258 107 284 H118 Q126 248 150 200 Q118 202 107 224Z M193 224 Q186 258 193 284 H182 Q174 248 150 200 Q182 202 193 224Z" fill="#e9bfa6" opacity="0.65" />
+      <Flowers points={stageArch} />
+      <Flowers points={stagePosts.flatMap((y) => [[107, y], [193, y]])} r={2.6} />
+
+      {/* stage platform */}
+      <path d="M98 280 H202 L208 288 H92Z" fill="#f9ead0" />
+      <path d="M92 288 H208 V294 H92Z" fill="#d9b271" />
+
+      {/* short chain so it does not run through the names */}
+      <Chandelier x={150} y={188} s={0.75} chain={14} />
+      <Chandelier x={100} y={186} s={0.5} />
+      <Chandelier x={200} y={186} s={0.5} />
     </g>
   )
 }
@@ -91,29 +133,18 @@ export default function HeroScene() {
   return (
     <svg className="hero-scene" viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f6e3c7" />
-          <stop offset="0.45" stopColor="#f9dcae" />
-          <stop offset="0.62" stopColor="#fbeedb" />
-          <stop offset="1" stopColor="#f2dcc0" />
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fbeed9" />
+          <stop offset="1" stopColor="#efd5a9" />
         </linearGradient>
-        <radialGradient id="sun" cx="50%" cy="38%" r="45%">
-          <stop offset="0" stopColor="#fff8e6" stopOpacity="1" />
-          <stop offset="0.35" stopColor="#ffe6b0" stopOpacity="0.8" />
-          <stop offset="1" stopColor="#ffe6b0" stopOpacity="0" />
+        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ebd0a4" />
+          <stop offset="1" stopColor="#f5e4c8" />
+        </linearGradient>
+        <radialGradient id="lampGlow">
+          <stop offset="0" stopColor="#fff6cf" stopOpacity="0.95" />
+          <stop offset="1" stopColor="#ffe3a0" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f7ead6" />
-          <stop offset="1" stopColor="#e8cfa9" />
-        </linearGradient>
-        <linearGradient id="dome" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#fff7ea" />
-          <stop offset="1" stopColor="#e6cca3" />
-        </linearGradient>
-        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f4dfc0" />
-          <stop offset="1" stopColor="#ecd3ae" />
-        </linearGradient>
         <linearGradient id="veil" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#fbecd0" stopOpacity="0.95" />
           <stop offset="1" stopColor="#e7c690" stopOpacity="0.6" />
@@ -126,33 +157,25 @@ export default function HeroScene() {
           <stop offset="0" stopColor="#f6e8cc" />
           <stop offset="1" stopColor="#dcc092" />
         </linearGradient>
-        <filter id="soft"><feGaussianBlur stdDeviation="1.4" /></filter>
-        <filter id="haze"><feGaussianBlur stdDeviation="0.6" /></filter>
       </defs>
 
-      <rect width="300" height="420" fill="url(#sky)" />
-      <circle cx="150" cy="150" r="170" fill="url(#sun)" className="sun-pulse" />
+      {/* polished floor and aisle carpet */}
+      <rect y="284" width="300" height="136" fill="url(#floor)" />
+      <Hall />
+      <path d="M130 294 H170 L222 420 H78Z" fill="#e6b9a0" opacity="0.75" />
+      <path d="M130 294 L78 420 M170 294 L222 420" stroke="#cf9f50" strokeWidth="1.4" />
 
-      <g filter="url(#haze)" opacity="1">
-        <Palace />
-      </g>
-
-      {/* water */}
-      <rect y="260" width="300" height="160" fill="url(#water)" />
-      <g transform="translate(0 520) scale(1 -1)" opacity="0.32" filter="url(#soft)">
-        <Palace />
-      </g>
-      {[275, 290, 310, 335].map((y, i) => (
-        <rect key={y} className="ripple" x={60 - i * 10} y={y} width={180 + i * 20} height="0.8" fill="#fff8ea" opacity="0.6" style={{ animationDelay: `${i * 0.7}s` }} />
+      {/* guest chairs either side of the aisle */}
+      {[[306, 0.5, 45], [324, 0.65, 52], [348, 0.82, 60], [380, 1.02, 72]].map(([y, s, dx]) => (
+        <g key={y}>
+          <Chair x={150 - dx} y={y} s={s} />
+          <Chair x={150 + dx} y={y} s={s} />
+          <Chair x={150 - dx - 18 * s} y={y} s={s} />
+          <Chair x={150 + dx + 18 * s} y={y} s={s} />
+        </g>
       ))}
-      {/* walkway */}
-      <path d="M135 262 L165 262 L230 420 L70 420Z" fill="#f8ecd8" opacity="0.7" />
 
       <Couple />
-      {/* reflection of couple */}
-      <g transform="translate(0 808) scale(1 -1)" opacity="0.18" filter="url(#soft)">
-        <Couple />
-      </g>
     </svg>
   )
 }
