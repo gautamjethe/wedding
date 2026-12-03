@@ -54,7 +54,7 @@ export default function Finale() {
       </Reveal>
 
       <footer className="credit">
-        Crafted with <span className="heart" aria-label="love">❤</span> by <strong>Gautam Jethe</strong>
+        Crafted with <span className="heart" aria-label="love">❤</span> by <strong>Gautam & Ajay</strong>
       </footer>
     </section>
   )

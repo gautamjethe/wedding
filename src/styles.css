@@ -216,6 +216,7 @@ body.locked { overflow: hidden; }
   height: 100svh;
   min-height: 620px;
   overflow: hidden;
+  container-type: size;
 }
 .hero-scene-wrap { position: absolute; inset: 0; overflow: hidden; }
 .hero-scene {
@@ -285,7 +286,10 @@ body.locked { overflow: hidden; }
 @keyframes swing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 @keyframes flicker { 0% { opacity: .75; transform: scale(.92); } 40% { opacity: 1; } 100% { opacity: .85; transform: scale(1.08); } }
 
+/* --u is 1px on a 390x844 phone and scales with the hero, like the artwork,
+   so the names never run into the scene below them. */
 .hero-text {
+  --u: 1px;
   position: absolute;
   top: 17%;
   left: 18%; right: 18%;
@@ -293,6 +297,9 @@ body.locked { overflow: hidden; }
   color: #9b7336;
   text-shadow: 0 0 12px rgba(255, 250, 238, .95), 0 0 2px #fff;
   z-index: 3;
+}
+@supports (width: 1cqh) {
+  .hero-text { --u: min(100cqh / 844, 100cqw / 390); }
 }
 .ht { opacity: 0; }
 .site.opened .ht { animation: textIn 1.4s cubic-bezier(.2, .7, .2, 1) forwards; }
@@ -304,11 +311,11 @@ body.locked { overflow: hidden; }
   from { opacity: 0; transform: translateY(16px); filter: blur(6px); }
   to { opacity: 1; transform: none; filter: blur(0); }
 }
-.ht-1 { font-size: 17px; letter-spacing: .04em; }
-.ht-2 { font-size: 34px; line-height: 1.1; margin-top: 2px; }
-.ht-3 { font-size: 16px; font-style: italic; margin: 4px 0; }
+.ht-1 { font-size: calc(17 * var(--u)); letter-spacing: .04em; }
+.ht-2 { font-size: calc(34 * var(--u)); line-height: 1.1; margin-top: calc(2 * var(--u)); white-space: nowrap; }
+.ht-3 { font-size: calc(16 * var(--u)); font-style: italic; margin: calc(4 * var(--u)) 0; }
 .ht-4 {
-  font-size: 50px;
+  font-size: calc(50 * var(--u));
   line-height: 1;
   background: linear-gradient(100deg, #b4852f 20%, #f4d996 40%, #b4852f 60%) 0 0 / 250% 100%;
   -webkit-background-clip: text;
@@ -319,8 +326,8 @@ body.locked { overflow: hidden; }
 }
 .site.opened .ht-4 { animation: textIn 1.4s cubic-bezier(.2, .7, .2, 1) 1.4s forwards, goldSheen 4s linear 3s infinite; }
 @keyframes goldSheen { to { background-position: -250% 0; } }
-.ht-4 .amp { display: block; font-size: 28px; margin: 2px 0 -4px 30px; }
-.ht-4 .bride { display: block; padding-left: 40px; }
+.ht-4 .amp { display: block; font-size: .56em; margin: .07em 0 -.14em 1.07em; }
+.ht-4 .bride { display: block; padding-left: .8em; }
 
 .scroll-down {
   position: absolute;

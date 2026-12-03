@@ -21,9 +21,9 @@ export const invite = {
     timeline: [
       { time: '11:30 am', title: 'Guest Arrival & Welcome Drinks', icon: 'gate' },
       { time: '12:15 pm', title: 'Bride Entrance & Varmala', icon: 'garland' },
-      { time: '12:30 pm', title: 'Baraat Arrival', icon: 'horse' },      
+      // { time: '12:30 pm', title: 'Baraat Arrival', icon: 'horse' },      
       { time: '12:45 pm', title: 'Pheras', icon: 'fire' },
-      { time: '01:00 pm', title: 'Lunch & Celebrations', icon: 'dinner' },
+      { time: '01:30 pm', title: 'Lunch & Celebrations', icon: 'dinner' },
     ],
 
   venue: {

@@ -13,11 +13,11 @@ function Flowers({ points, r = 3 }) {
   ))
 }
 
-function Chandelier({ x, y, s = 1, chain = 150 }) {
+function Chandelier({ x, y, s = 1 }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       <circle r="26" fill="url(#lampGlow)" className="lamp-glow" />
-      <path d={`M0 ${-chain} V-10`} stroke="#c79a4c" strokeWidth="0.8" />
+      <path d="M0 -165 V-10" stroke="#c79a4c" strokeWidth="0.8" />
       <path d="M0 -10 C-4 -2 -14 0 -16 -5 M0 -10 C4 -2 14 0 16 -5 M0 -10 C-2 0 -7 2 -8 -3 M0 -10 C2 0 7 2 8 -3 M0 -10 V6" fill="none" stroke="#b98a3c" strokeWidth="1.1" />
       {[-16, -8, 0, 8, 16].map((cx) => (
         <g key={cx}>
@@ -79,10 +79,9 @@ function Hall() {
       <path d="M98 280 H202 L208 288 H92Z" fill="#f9ead0" />
       <path d="M92 288 H208 V294 H92Z" fill="#d9b271" />
 
-      {/* short chain so it does not run through the names */}
-      <Chandelier x={150} y={188} s={0.75} chain={14} />
-      <Chandelier x={100} y={186} s={0.5} />
-      <Chandelier x={200} y={186} s={0.5} />
+      {/* kept to the sides and low, clear of the couple's names */}
+      <Chandelier x={100} y={198} s={0.5} />
+      <Chandelier x={200} y={198} s={0.5} />
     </g>
   )
 }
